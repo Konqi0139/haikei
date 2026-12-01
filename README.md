@@ -44,7 +44,7 @@ Para compilar **Haikei** desde el código fuente necesitás un compilador de C e
 Cloná este repositorio, compilá el binario e instalalo en tu sistema:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/Konqi0139/haikei.git
 cd haikei
 make
 sudo make install
