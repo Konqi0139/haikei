@@ -2,7 +2,7 @@
 
 Un motor de renderizado y gestor de ventanas ultraligero en **C** para servidores gráficos **X11**, desarrollado y mantenido como el backend oficial de **[Keshiki](https://github.com/Konqi0139/Keshiki)**, aunque es 100% compatible con cualquier reproductor multimedia (`mpv`, `gifview`, `glxgears`, etc.) o script personalizado.
 
-Basado en el código histórico de `xwinwrap` (Novell / Shantanu Goel / Aaahh / mmhobi7), **Haikei** ("telón de fondo" en japonés) incorpora características nativas en C diseñadas para reducir el consumo de CPU a cero, gestionar múltiples pantallas sin esfuerzo y evitar conflictos con paquetes antiguos del sistema.
+Basado en el código histórico de `xwinwrap` (Novell / Shantanu Goel / Aaahh / mmhobi7), **Haikei** ("telón de fondo" en japonés) incorpora características nativas en C diseñadas para reducir el consumo de CPU a cero, gestionar múltiples pantallas sin esfuerzo.
 
 ---
 
@@ -11,9 +11,13 @@ Basado en el código histórico de `xwinwrap` (Novell / Shantanu Goel / Aaahh / 
 Además de todas las funciones clásicas de `xwinwrap`, **Haikei** incorpora:
 
 * **🖥️ Soporte Multi-Monitor Nativo (`-m <MONITOR>`):** Detecta automáticamente las pantallas conectadas (y monitores virtuales creados con `xrandr`) mediante la extensión `Xrandr`. Permite ajustar el fondo a una pantalla específica por nombre (ej. `-m HDMI-1`) o por índice numérico (ej. `-m 0`, `-m 1`) sin calcular geometrías manuales.
+
 * **⏸️ Auto-Pausa Nativa vía Socket IPC (`-ap <SOCKET>`):** Escucha eventos directamente desde el servidor X11 (`PropertyNotify`) con **0.0% de uso de CPU** en reposo. Al detectar que la ventana activa está maximizada o en pantalla completa, envía el comando JSON `set_property pause` directo al socket UNIX de `mpv`, pausando y reanudando el audio y video sin desincronización ni procesos externos.
+
 * **📄 Gestión Nativa de PID (`-p <ARCHIVO_PID>`):** Guarda el identificador del proceso real en un archivo (incluso al usar el modo demonio `-d`) y lo elimina automáticamente al cerrar el programa de forma limpia.
+
 * **🛡️ Protección contra Cierres Inesperados:** Incorpora un manejador de errores X11 (`XSetErrorHandler`) que absorbe de forma segura eventos `BadWindow` cuando las ventanas activas se cierran repentinamente.
+
 * **🌐 Interfaz de Ayuda en Español:** Documentación integrada (`haikei -h`) completamente traducida y detallada.
 
 ---
@@ -107,6 +111,6 @@ haikei -g 400x400+100+100 -ni -s -nf -b -un -argb -sh circle -- \
 
 * **Autor original (`xwinwrap`):** David Reveman (Novell, Inc.)
 * **Contribuidores históricos:** Shantanu Goel, Aaahh, mmhobi7
-* **Desarrollo de Haikei y nuevas características:** [S.Konqi0139](https://github.com)
+* **Desarrollo de Haikei y nuevas características:** [S.Konqi0139](https://github.com/Konqi0139/)
 
 Distribuido bajo la licencia original de Novell / MIT-style (ver cabecera en `haikei.c`).
